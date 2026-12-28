@@ -6,6 +6,8 @@ import { pathToFileURL } from 'node:url'
 export const SITE = 'https://combgrid.com'
 /** 첫 언어가 주소의 맨 위(/)를 쓴다. 나머지는 /ko/, /zh/ */
 export const LANGS = ['en', 'ko', 'zh']
+/** 시작하기 코드에 적는 버전: npm에 공개된 것. 데모는 npm에 아직 없는 판(vendor/)을 쓸 수 있어 따로 둔다 */
+export const NPM_VERSION = '0.4.1'
 const ROOT = import.meta.dirname
 export const pathOf = (code) => (code === LANGS[0] ? '/' : `/${code}/`)
 const escape = (text) => String(text).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c])
@@ -37,7 +39,7 @@ export async function build(out = join(ROOT, 'dist')) {
       `<link rel="modulepreload" href="/assets/i18n/${code}.js">`,
     ].join('\n')
     const made = {
-      head, version, code, home: pathOf(code),
+      head, version, npm: NPM_VERSION, code, home: pathOf(code),
       langOptions: LANGS.map((c) => `<option value="${pathOf(c)}" lang="${c}"${c === code ? ' selected' : ''}>${texts[c].name}</option>`).join(''),
       langLinks: LANGS.map((c) => `<a href="${pathOf(c)}" hreflang="${texts[c].htmlLang}" lang="${texts[c].htmlLang}">${texts[c].name}</a>`).join(''),
     }

@@ -9,7 +9,7 @@ export default {
   copy: 'Copy', copied: 'Copied',
   peopleTitle: 'One order list, set up by three people',
   people: {
-    sales: ['Sales', 'Customers and amounts first, with the six-month trend.'],
+    sales: ['Sales', 'Grouped by customer, largest amounts first. The customer name stays in view as you scroll.'],
     books: ['Accounting', 'Tight rows, with net, tax and totals side by side.'],
     store: ['Warehouse', 'Larger text, earliest due date on top.'],
   },

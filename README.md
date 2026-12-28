@@ -26,6 +26,8 @@ The grid itself needs the language too ([Languages](https://github.com/soltaek/c
 
 ## Update the grid
 
-`npm install comb-grid@<version> --save-exact`, then `npm test` and look at the page. The files get a new folder (`assets/grid-<version>/`), so browsers never mix versions.
+`npm install comb-grid@<version> --save-exact`, set `NPM_VERSION` in `build.mjs` to the same version, then `npm test` and look at the page. The files get a new folder (`assets/grid-<version>/`), so browsers never mix versions.
+
+The demos can run a build that is not on npm yet. In the [comb-grid](https://github.com/soltaek/comb-grid) repository run `npm run package`, set the version in `package/latest/package.json` to `<version>-gh.<commit>`, and run `npm pack` there. Put the file in `vendor/` and install it with `npm install ./vendor/<file>.tgz`. Leave `NPM_VERSION` at the published version: the code samples load the grid from npm.
 
 MIT © SolTaek Inc.

@@ -1,5 +1,5 @@
 // 화면 글자는 build.mjs가 언어마다 HTML에 넣는다. 여기서는 데모 그리드와 버튼만 움직인다
-const { lang, grid: version } = document.documentElement.dataset
+const { lang, grid: version, npm } = document.documentElement.dataset
 const [{ CombGrid }, { PivotLevels }, { default: t }] = await Promise.all([
   import(`./grid-${version}/index.js`), import(`./grid-${version}/pivot/levels.js`), import(`./i18n/${lang}.js`),
 ])
@@ -52,7 +52,7 @@ const COLUMNS = () => {
   }
 }
 const PEOPLE = {
-  sales: { show: ['client', 'item', 'amount', 'trend', 'state', 'due'], more: { amount: { bar: true } }, options: { defaultSort: [{ key: 'amount', direction: 'DESC' }], defaultAppearance: { theme: 'warm', gridLines: 'rows', rowHeight: 40 } } },
+  sales: { show: ['client', 'item', 'amount', 'trend', 'state', 'due'], more: { client: { mergeSame: true }, amount: { bar: true } }, options: { defaultSort: [{ key: 'client', direction: 'ASC' }, { key: 'amount', direction: 'DESC' }], defaultAppearance: { theme: 'warm', gridLines: 'rows', rowHeight: 40 } } },
   books: { show: ['no', 'day', 'client', 'item', 'qty', 'price', 'supply', 'tax', 'amount'], options: { rowNumbers: true, defaultFreeze: 1, defaultAppearance: { theme: 'gray', fontSize: 13, rowHeight: 26, gridLines: 'all' } } },
   store: { show: ['due', 'state', 'item', 'qty', 'client', 'no'], options: { defaultSort: [{ key: 'due', direction: 'ASC' }], defaultAppearance: { theme: 'navy', fontSize: 18, rowHeight: 48 } } },
 }
@@ -128,7 +128,7 @@ function drawCards() {
 }
 
 // ---------------------------------------------------------------- 시작하기
-const CDN = `https://cdn.jsdelivr.net/npm/comb-grid@${version}/dist`
+const CDN = `https://cdn.jsdelivr.net/npm/comb-grid@${npm}/dist`
 const CODE = {
   // 그대로 .html로 저장하면 열리는 예시
   plain: `<!DOCTYPE html>

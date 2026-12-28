@@ -12,6 +12,6 @@
     "test": "node --test"
   },
   "dependencies": {
-    "comb-grid": "file:vendor/comb-grid-0.4.2-gh.9eae43e.tgz"
+    "comb-grid": "file:vendor/comb-grid-0.4.2-gh.2959a09.tgz"
   }
 }

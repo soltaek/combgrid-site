@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="{{htmlLang}}" data-lang="{{code}}" data-grid="{{version}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>
+<meta name="description" content="{{description}}">
+{{head}}
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/grid-{{version}}/comb-grid.css">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<div class="top">
+  <svg id="comb" viewBox="0 0 900 620" preserveAspectRatio="xMaxYMin slice" aria-hidden="true"></svg>
+  <header>
+    <a class="brand" href="{{home}}"><img src="/assets/logo.svg" alt="CombGrid" width="1029" height="206"></a>
+    <nav>
+      <a class="wide" href="#excel">{{navExcel}}</a>
+      <a class="wide" href="#pivot">{{navPivot}}</a>
+      <a class="wide" href="#phone">{{navPhone}}</a>
+      <a href="#start">{{navStart}}</a>
+      <a href="https://github.com/soltaek/comb-grid">GitHub</a>
+      <select id="lang" aria-label="Language">{{langOptions}}</select>
+    </nav>
+  </header>
+  <div class="say">
+    <h1>{{h1}}</h1>
+    <p>{{lead}}</p>
+    <div class="go"><button class="copy" id="npm" type="button" data-copy="npm install comb-grid"><code>npm install comb-grid</code><span>{{copy}}</span></button></div>
+    <noscript><p>{{noscript}}</p></noscript>
+  </div>
+</div>
+
+<main>
+<section class="desk">
+  <div class="people">
+    <h2>{{peopleTitle}}</h2>
+    <div class="tabs" id="people" role="group"></div>
+  </div>
+  <p class="about"><span id="who"></span> <button class="text" id="reset" type="button">{{reset}}</button></p>
+  <div id="orders"></div>
+  <p class="note">{{ordersNote}}</p>
+</section>
+
+<section class="band excel" id="excel"><div class="in">
+  <h2 class="bee"><span>{{excelTitle}}</span><img src="/assets/bees/excel.svg" alt="" width="308" height="180"></h2>
+  <p class="lead">{{excelLead}}</p>
+  <div class="paste">
+    <div>
+      <div class="scroll"><table class="sheet" id="sheet"></table></div>
+      <div class="acts">
+        <button class="btn" id="put" type="button">{{put}}</button>
+        <button class="btn line" id="take" type="button">{{take}}</button>
+      </div>
+    </div>
+    <div>
+      <div id="entry"></div>
+      <p class="note">{{entryPrivacy}}</p>
+      <p class="note"><span id="result" aria-live="polite"></span> <button class="text" id="undo" type="button">{{undo}}</button></p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="pivot"><div class="in">
+  <h2 class="bee"><span>{{pivotTitle}}</span><img src="/assets/bees/pivot.svg" alt="" width="168" height="160"></h2>
+  <p class="lead">{{pivotLead}}</p>
+  <div class="tabs plain" id="shapes" role="group"></div>
+  <div id="levels"></div>
+  <div id="totals"></div>
+</div></section>
+
+<section class="band mobile" id="phone"><div class="in two">
+  <div>
+    <h2 class="bee"><span>{{phoneTitle}}</span><img src="/assets/bees/phone.svg" alt="" width="118" height="212"></h2>
+    <p class="lead">{{phoneLead}}</p>
+  </div>
+  <div class="phone"><div class="screen"><div id="cards"></div></div></div>
+</div></section>
+
+<section class="band" id="start"><div class="in">
+  <h2 class="bee"><span>{{startTitle}}</span><img src="/assets/bees/start.svg" alt="" width="162" height="157"></h2>
+  <p class="lead">{{startLead}}</p>
+  <div class="tabs plain" id="kinds" role="group"></div>
+  <div class="code"><button class="copy small" id="codeCopy" type="button"><span>{{copy}}</span></button><pre><code id="code"></code></pre></div>
+  <p class="links">
+    <a href="https://github.com/soltaek/comb-grid#readme">{{linkDocs}}</a>
+    <a href="https://github.com/soltaek/comb-grid/blob/main/docs/manual/ko.md">{{linkManual}}</a>
+    <a href="https://www.npmjs.com/package/comb-grid">npm</a>
+    <a href="https://github.com/soltaek/comb-grid/issues">{{linkIssues}}</a>
+  </p>
+</div></section>
+</main>
+
+<footer><div class="in"><span class="maker"><img src="/assets/soltaek.svg" alt="SolTaek" width="764" height="140"><span>© 2026 SolTaek Inc.</span></span><span>{{langLinks}}</span><span>{{footer}}</span></div></footer>
+<script type="module" src="/assets/site.js"></script>
+</body>
+</html>

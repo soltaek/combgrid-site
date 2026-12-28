@@ -1,0 +1,17 @@
+{
+  "name": "combgrid-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "combgrid.com",
+  "license": "MIT",
+  "author": "SolTaek Inc.",
+  "type": "module",
+  "scripts": {
+    "dev": "node serve.mjs",
+    "build": "node build.mjs",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "comb-grid": "0.4.0"
+  }
+}

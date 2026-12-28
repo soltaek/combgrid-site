@@ -1,0 +1,31 @@
+# combgrid.com
+
+The website of [CombGrid](https://github.com/soltaek/comb-grid). Static files on GitHub Pages: no server, no database, no tracking.
+
+```
+npm ci
+npm run dev     # http://localhost:8110, rebuilt on every page load
+npm test
+npm run build   # writes dist/
+```
+
+| Path | What |
+|---|---|
+| `src/template.html` | the page; `{{key}}` is filled in from the language file |
+| `src/i18n/*.js` | one file per language, with the sample data of the demos |
+| `src/site.js` | the demos and buttons |
+| `build.mjs` | writes one page per language: `/` (English), `/ko/`, `/zh/` |
+
+## Add a language
+
+1. Copy `src/i18n/en.js` to `src/i18n/<code>.js` and translate the values.
+2. Add the code to `LANGS` in `build.mjs`.
+3. Run `npm test`. It reports missing or extra keys.
+
+The grid itself needs the language too ([Languages](https://github.com/soltaek/comb-grid#languages)); without it the demos fall back to English.
+
+## Update the grid
+
+`npm install comb-grid@<version> --save-exact`, then `npm test` and look at the page. The files get a new folder (`assets/grid-<version>/`), so browsers never mix versions.
+
+MIT © SolTaek Inc.
